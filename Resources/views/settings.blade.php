@@ -3,18 +3,36 @@
 @section('title', 'Claude AI — Settings')
 
 @section('content')
-<div class="container" style="max-width:800px;padding:20px;">
+<div class="container" style="max-width:860px;padding:20px;">
 
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-        <h2 style="margin:0;font-size:22px;color:#333;">
-            <i class="glyphicon glyphicon-flash" style="margin-right:8px;color:#9b59b6;"></i>
-            Claude AI
-            <small style="font-size:13px;color:#999;margin-left:8px;">Anthropic API Settings</small>
-        </h2>
-        <a href="{{ url('/hexaweb/ai/templates') }}" class="btn btn-default btn-sm">
-            <i class="glyphicon glyphicon-list-alt"></i> AI Templates
-        </a>
-    </div>
+    {{-- Shared tab nav --}}
+    <ul class="nav nav-tabs" style="margin-bottom:24px;border-bottom:2px solid #d0bfee;">
+        <li>
+            <a href="{{ url('/hexaweb/ai/settings') }}" style="color:#8e59c3;">
+                <i class="glyphicon glyphicon-flash" style="margin-right:5px;"></i> AI Settings
+            </a>
+        </li>
+        <li class="active">
+            <a href="{{ url('/hexaweb/claude-assist/settings') }}" style="color:#9b59b6;font-weight:700;">
+                <i class="glyphicon glyphicon-flash" style="margin-right:5px;"></i> Claude
+            </a>
+        </li>
+        <li>
+            <a href="{{ url('/hexaweb/gpt-assist/settings') }}" style="color:#74aa9c;">
+                <i class="glyphicon glyphicon-comment" style="margin-right:5px;"></i> GPT
+            </a>
+        </li>
+        <li style="margin-left:auto;">
+            <a href="{{ url('/hexaweb/ai/templates') }}" style="color:#888;">
+                <i class="glyphicon glyphicon-list-alt" style="margin-right:5px;"></i> Templates
+            </a>
+        </li>
+        <li>
+            <a href="{{ url('/hexaweb/ai/logs') }}" style="color:#888;">
+                <i class="glyphicon glyphicon-list" style="margin-right:5px;"></i> Logs
+            </a>
+        </li>
+    </ul>
 
     @if(session('flash_success_floating'))
         <div class="alert alert-success">{{ session('flash_success_floating') }}</div>

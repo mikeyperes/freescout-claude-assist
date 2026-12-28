@@ -21,15 +21,15 @@ class ClaudeAssistServiceProvider extends ServiceProvider
 
     private function registerHooks()
     {
-        // Settings link in Manage menu
+        // Claude AI menu item
         \Eventy::addAction('menu.manage.append', function () {
             $user = auth()->user();
             if (!$user || !$user->isAdmin()) {
                 return;
             }
             $active = request()->is('hexaweb/claude-assist*') ? ' class="active"' : '';
-            echo '<li' . $active . '><a href="' . url('/hexaweb/claude-assist/settings') . '"><i class="glyphicon glyphicon-flash"></i> Claude AI</a></li>';
-        }, 20);
+            echo '<li' . $active . '><a href="' . url('/hexaweb/claude-assist/settings') . '"><i class="glyphicon glyphicon-flash" style="color:#9b59b6;margin-right:4px;"></i> Claude AI</a></li>';
+        }, 23);
 
         // Test connection button JS
         \Eventy::addAction('javascript', function () {
